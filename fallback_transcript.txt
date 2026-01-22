@@ -1,0 +1,1278 @@
+0:00
+good morning everyone how's it going today welcome to this new video tutorial in which I'm going to show you exactly
+0:06
+how to build this application that you see right here it is a chatbot that allows you to chat with multiple PDFs
+0:12
+from your computer at once okay let me show you how it works and for this
+0:17
+example I'm going to be uploading the Constitution and the Bill of Rights then when I click on process it's going to
+0:22
+embed them and put them into my database right here now I can start asking questions about this so for example what
+0:30
+are the three branches of the United States government that is a question related to the Constitution but then I
+0:36
+can ask a question also about for example the First Amendment which is in the Bill of Rights and it's also going
+0:43
+to be able to answer me it only answers questions that are related to the PDF documents that you
+0:50
+upload so it really is only about the information that you provided I'm going
+0:55
+to be showing you how to build this not only using openai but also using hugging
+1:01
+face free models so that you don't break your wallet while trying to learn how to
+1:06
+do this um yeah it's a little bit more complex than the previous projects that I had
+1:12
+shared in this channel But be sure to follow to the end I'm sure that the result is worth the effort I hope you
+1:19
+enjoy it and if you like videos like this don't forget to subscribe foreign
+1:26
+[Music]
+Setup
+1:33
+real quick I'm just going to guide you through I have already created my virtual environment right here and which
+1:40
+is where all of my dependencies are going to be installed as you can see I am using python 3.9 for this one
+1:47
+we're going to be using that our DOT EnV file to store our secrets git ignore
+1:54
+which is the file that tells git to ignore these two files so that our secrets and our local configuration are
+2:03
+not tracked on git here is just my document of my python version and this is app.py which which
+2:11
+is where all of the action is going to be taking place the first thing that we're going to want
+2:16
+to do is to install the dependencies that we're going to need in order to do that you can do pip install
+2:23
+and the dependencies that we're going to need are streamlit first of all to load
+2:28
+to create the graphical user interface we're going to be using pi PDF
+2:36
+two like that in order to read our PDFs we're going to need line chain
+2:43
+to interact with our language models we're going to be using python dot EnV
+2:50
+in order to load our secrets from tnv we're also going to be using files
+2:57
+CPU as our Vector store we're going to be using open Ai and
+3:03
+hugging face Hub because I'm going to be showing you
+3:08
+how to do this both with open AI models and with hug and face models okay so
+3:14
+once you do that you hit enter and it's probably going to take way longer for you because I already have this
+3:19
+installed but yeah now we can actually start coding now that we our environment
+3:25
+is completely set up all right so now let's start with the
+Create GUI
+3:30
+graphical user interface okay um first of all I'm going to first make this test real quick right here
+3:38
+um this basically just tests that the application is actually being executed and not being imported so whatever is
+3:45
+inside this condition right here is only going to be executed if the application
+3:50
+is being executed directly not if it's imported that's kind of a manual test that you usually do and then you create
+3:57
+your function right here and whatever is inside of this function is what is going to be run in the application so if I say
+4:03
+here for example print hello world and I run it you will see that I see
+4:09
+Hello World right here um because I am executing it um there you go so now let's start with
+4:16
+the graphical user interface as I mentioned before we're going to be using streamlit for the graphical user
+4:22
+interface and to do that we're going to start by importing streamlit that way previously installed so we do import
+4:30
+streamlit as St as we do and then the
+4:35
+first thing that I want to do is to set the page configuration okay so you do St
+4:41
+set page configuration I'm just going to pass in two parameters but you can pass as many as you want from here and I'm
+4:49
+going to set the page title to um chat with multiple
+4:57
+multiple PDFs like that and I'm also going to pass in a page
+5:04
+icon like that and I'm going to set it to the Emoji of books
+5:11
+um also here I'm going to add a header why not SD header like that and I'm just
+5:17
+going to say like this is going to be the main header of the application going to say that it's going to be also chat
+5:23
+with multiple PDFs like that um like that and also it's going to add
+5:30
+the Emoji right here of some books and also remember that below the header
+5:35
+we wanted that to be a a text input where the user was going to be able to
+5:40
+add their questions so let's add that St text
+5:47
+input like that and whatever you put inside of here is the label from the
+5:52
+input so you can say ask question ask a ask a question
+5:59
+about your documents here like that that's going to be like
+6:05
+the label that's going to appear on top of the user on top of the text input and
+6:12
+then something else that we want to do is we wanted to add a sidebar where the user is going to be able to upload their
+6:18
+PDF documents so in order to do that you do St sidebar and if you want to put
+6:24
+things inside it you have to do with SD sidebar and then colon and then whatever
+6:30
+you put inside of here is going to be inside of your sidebar okay watch out do
+6:36
+not add parentheses here because otherwise that is not going to run you will have
+6:41
+to pass in some parameters right here and you don't need that so just leave it like that and here just write the
+6:49
+contents of your sidebar in our case we're going to be adding a sub header
+6:55
+that reads your documents
+7:00
+and right here we're going to add another streamlined component element that
+7:07
+allows you to upload files right here and this one is called SD file loader there you go and just as
+7:15
+with the text input inside of the parenthesis you just add the label okay label as you can see and my label is
+7:22
+going to be upload your PDF
+7:27
+upload your PDFs here and
+7:32
+sorry about the ambulance upload your PDFs here and press on and click on
+7:39
+process like that there you go um I suppose that's pretty much good
+7:46
+let's just add a button SD button and the button is going to be process like that
+7:52
+now if I click on Save and remember how you run your streamlit application you
+7:58
+don't do python python app because that is not going to work you have to run it by with using
+8:05
+extremely so you have to do extremely broad app.py so you do streamlit run and
+8:11
+then the name of your file which is in my case at the py and now the app is running and as you
+8:18
+can see I have my graphical user interface right here and up something happened here
+8:26
+there we go I have my user interface right here and it seems to be working correctly now
+8:32
+here I can ask questions and all here I can upload files in this case the files I want to upload are the Bill of Rights
+8:39
+and the Constitution but so far it's just a graphical user interface there's nothing happening behind so yeah let's
+8:46
+add some logic to it all right right so what we're going to want to do
+Add your API Keys
+8:52
+is to create our API keys and because we're going to be using some Services by
+8:57
+openai and by hug and face so we're going to be able to connect to their apis and in order to do that we're going
+9:05
+to be needing their API Keys the API keys we're going to be storing them inside of our DOT EnV file because that
+9:12
+is the place where you put things that are supposed to be secret and they're not supposed to be tracked by git so
+9:18
+whatever you put in here is not going to be tracked on GitHub when you upload your repository to GitHub okay that's
+9:23
+the way to keep your secrets away from the public and the way to do this is we're going to create two variables
+9:29
+right here one is open AI API key and the other one is hugging face Hub
+9:34
+API token and let's go create them in order to create it at open AI you have
+9:41
+to go to platform.openai.com create an account and then go to account API keys and then
+9:47
+here you just create new API key I'm just going to call it PDFs you created
+9:52
+and then you copy it and then you come right here and paste it here same for
+9:59
+hugging face you're going to go to huggingface.co settings tokens and then you can create a new token I'm going to
+10:05
+say that this one is also PDFs I think really smart and enough but I'm
+10:10
+just going to give it right in case I want to use it again I copy it and then
+10:16
+I paste it right here there you go um so now that I have my api's key set I
+10:23
+need to be able to access them from here in order to be able to access them I have to first use this other package
+10:30
+from python that we installed before and this package is called load
+10:36
+load environment I think so you say from dot EnV file
+10:42
+[Music] we're going to import load.tnv there you go and this is the
+10:50
+function that you're going to run inside of Main in order to enable your application to use your variables inside
+10:56
+of dnv so here let's just run load.tnv
+11:05
+and now Lang chain is going to be able to access all of our API keys right here
+11:10
+okay that's why I mean since we're going to be using launching remember that we have to name our variables exactly like
+11:16
+this if you were dealing with your own framework you can name the variables as you want but since Lang chain things
+11:22
+where you're going to be using language enhance it's a very specific way to name the API
+11:29
+key variables so just remember that you have to name it like this and then just
+11:35
+include.load.tnv right here and there you go now we click save and now our API
+11:42
+keys are set and we can start dealing with the rest of the logic right here all right so what I'm going to do now is
+How this works (Diagram)
+11:49
+I'm going to show you how this and the logic of this application works
+11:55
+um if you have already watched the previous video on PDFs and how to chat with a PDF this is going to sound very
+12:00
+familiar to you if you haven't be sure to watch it because that's a much more thorough and detailed explanation of how
+12:07
+this application works but in case you just want like a real quick refresher I'm going to cover it real quick right
+12:14
+now but if you do want a detailed description with examples and everything of how this process works take a look at
+12:20
+that video because it's going to make it easier for you to understand what is going on so
+12:26
+um just like real quick what we're going to be doing is we're going to be taking the PDFs from our user we're going to be
+12:33
+taking several as many as as he wants and this PDFs we're going to divide them
+12:40
+into pieces of text okay so we're going to read all of the text from our PDFs
+12:46
+we're going to have then just a huge string of text and that's that string of text we're going to divide it into
+12:53
+smaller pieces and chunks of texts okay it is those chunks that we're going to
+12:58
+later convert into embeddings now what are embeddings embeddings are
+13:04
+you can think of that in a very simple way as a vector representation of your
+13:11
+text or a number representation of your text and something very important about this string of numbers of the of this
+13:19
+list of numbers that represents your text is that this list of numbers also
+13:24
+contains information about the meaning of your text okay this means that we can potentially find
+13:32
+similar text that has similar meaning to your text just by seeing their number
+13:39
+representation and that's exactly what we're going to be doing later so once we have the vector
+13:44
+representation of each of your chunks of text we're going to be able to store all
+13:50
+of those embeddings um or your vector representations into a
+13:55
+vector store or a knowledge base this is basically just your database of
+14:00
+all your or folio or vector representations and this database it can be Pinecone it
+14:08
+can be chroma it can be files in our case we're going to be using files but Pinecone is just like the most popular
+14:14
+one so I just added this logo right here to show to help you see what's going on
+14:21
+foreign but now that we have our database right here we're going to be able to take this
+14:27
+um we're going to be able to take questions from our user the user is going to ask a question like
+14:33
+for example what is a neural network or something like that and then the question we're going to embed it using
+14:38
+the same algorithm as we did with the embeddings in our chunks of text that is
+14:44
+going to allow us to find inside of this database the vectors or the vector
+14:52
+representations that are similar from all of these chunks of text
+14:57
+we're going to find the the ones that are similar or have similar meaning or
+15:03
+semantic context to our question that the per that our user asked that way
+15:09
+this is going to give us our ranked results of the chunks of text that are relevant to the
+15:16
+question that our user asked and we're going to be able to send all
+15:21
+of those um send that as context to our language model so actually the language model
+15:28
+doesn't really know what the PDFs have what we're actually doing is the language model is already trained our
+15:34
+language model can be can come from hugging phase or it can come from open AI or something like that but the
+15:42
+language model doesn't really know what our model what our PDF documents have what we're doing is we're finding the
+15:48
+chunks of text that are relevant to our users question finding them and ranking them in order
+15:56
+of importance and then sending them as context to our language model so behind
+16:01
+the scenes The Prompt is going to look something like based on the following pieces of text of chunks of text answer
+16:09
+the following question and then we're going to pass in the chunks of text selected by our Vector store
+16:15
+and we're going to ask the question and then the language model is going to be able to answer the question depending on
+16:21
+on the context that we gave it and then it's going to be able to give us an answer and that answer is going to be
+16:27
+sent to our user and that's actually what is happening behind the scenes and
+16:33
+langching makes it extremely easy to do all of this with just a few commands so let me show you how that works all right
+16:39
+let's do that all right so what we're going to do now is we're going to be dealing with the
+Handle process button
+16:46
+with the sidebar right here uh remember that we have our we have our document
+16:53
+drag and drop here but so far it only takes one file as you can see only one
+16:58
+file allowed so we're going to enable multiple files and we're also going to be dealing with what to do when the user
+17:06
+clicks on the process okay so let's do that in order to take more than one file
+17:12
+we're going to come right here to our sidebar and to our file uploader and
+17:17
+there's actually a very convenient parameter called accept multiple files we're just going to set it to True like
+17:23
+that there you go and we're going to store the contents of this file upload into a
+17:30
+variable called PDF Docs
+17:35
+like this and now what we're going to want to do is we're going to want to do something
+17:42
+whenever the user clicks on the button so in order to do that we just have to add an if before the button that way the
+17:49
+button will become true only when the user clicks on it and then we're going to have to actually start processing
+17:55
+information right here and inside this button what we're going to do is three
+18:02
+things remember the first of all is we're going to oops we're going to get the PDF
+18:10
+text to get just the raw contents of the PDFs of all the PDFs then we're going to
+18:16
+get the text chunks get the text chunks
+18:21
+which is this part right here to divide it and then we're going to get the vector store
+18:29
+I'm going to create our Vector store with the embeddings Okay so
+18:34
+create Vector store there you go we're going to be building
+18:41
+these three different functions in a moment but before that I'm just going to show you that actually something very
+18:47
+useful to do when you're dealing with these kinds of processes especially when you're dealing with streamlit is to add
+18:53
+a spinner right here so you do St spinner and then you just say processing or
+18:59
+something like that and then just like with the sidebar you do with spinner
+19:05
+there you go and then just wrap everything inside of it and what this does is that all the contents inside the
+19:11
+spinner are going to be um processed while the user sees like a
+19:18
+spinning wheel and it just tells the user that the program is actually running and except and processing things
+19:26
+and it's not frozen so it's just for to make it more user friendly okay so there
+19:33
+you go now we can actually start dealing with these applications with this functions now we're going to get the
+19:40
+text from the PDFs right so let's do that all right so now what we're going to do
+Extract text from PDFs
+19:46
+is we're going to take all of the raw text from our PDFs okay in order to do
+19:52
+that I'm going to create a new variable called Raw text
+19:57
+right here and I'm going to create a new function called get PDF text like this
+20:04
+and this function is going to take our PDF documents like that okay
+20:10
+um so let's I mean the objective of this function is to take our PDFs documents
+20:15
+which is a list of PDF files and it's going to return a single string of text
+20:21
+with all of the content all of the text content of these
+20:28
+PDFs okay so let's create that function up here
+20:33
+um there we go so the function is going to
+20:39
+be called like this and actually we're going to be needing a library that we installed before and this library has Pi
+20:47
+Pi PDF so we're going to import it from PI pdf2 we're going to be importing
+20:55
+um a class called PDF reader all right and you will see how we use it in a moment
+21:00
+so inside of this function what I'm going to do is I'm going to first of all initialize the variable which is going
+21:06
+to contain all of the raw text of my PDFs and then I'm going to Loop through
+21:13
+all of my PDF objects right here and read them so and read them and take the
+21:20
+contents of that and append it I mean concatenate it to this variable right
+21:26
+here so let's do that now what I want to do is set for PDF
+21:34
+in oops in PDF Docs I'm going to want to initialize a PDF
+21:44
+reader object
+21:49
+foreign here you have to initialize it with the
+21:55
+PDF object that you want to that you want to initialize it from and what it
+22:01
+does is that it creates a PDF object that has pages and it is actually the
+22:06
+pages that you're able to read from so what we're going to do is we're going to
+22:11
+loop as well through the pages to actually read each page and add it to the text so now for page in PDF reader
+22:22
+um PDF reader dot pages then this page contains the method
+22:30
+called extract text like this and this one just extracts all of the raw text
+22:36
+from this page of the PDF and we're going to be appending it to our text variable and returning our
+22:45
+final text variable in the end like this
+22:50
+so let me just repeat real quick what happened right here so we initialized a
+22:56
+variable called text which is in which we're going to be storing all of the text from our PDFs and then from each
+23:04
+PDF we started looping we started looping through all of our PDFs we initialized one PDF reader object for
+23:11
+each PDF and then we looped through all of the pages of each of these PDA of these PDFs
+23:19
+and we extract the text from that page and appended it or concatenated it to
+23:26
+our text variable right here so in the end what
+23:31
+we should get is just a single string with all of the contents from our PDFs
+23:37
+inside of this variable called raw text let me show you real quick how this
+23:44
+looks so if I do St write and I just write the raw text right here
+23:50
+I'm supposed to see I think I stopped the application yeah
+23:59
+there you go now what you should see when I upload my
+24:05
+documents right here and I click process you should see that it first of all shows a spinner saying
+24:12
+processing and then it displays the raw text because that's what we're getting right here so let's do that I'm going to
+24:19
+be uploading the Constitution and the Bill of Rights and then if I click on process
+24:24
+you will see that now I have all of the text right here and now I am able to
+24:29
+actually divide it into chunks of text so let's do that all right so um what
+Split text into Chunks
+24:35
+we're going to want to do now is to split this huge piece of text into
+24:40
+chunks that we're going to be able to feed our model like this okay and if you had seen the previous video
+24:48
+you already know what I'm going to do it's actually very simple I'm just going to create a new function right here I'm
+24:53
+going to say that I want to get the chunks text chunks like here and this function
+25:02
+is going to be called get text chunks like that and right here we're
+25:07
+just going to pass in a single string of text and this one is going to return a list of chunks of text that we're going
+25:16
+to be able to feed our database Okay so
+25:22
+um let's just create this function right here we come up here and we do Define
+25:28
+this there you go now in order to divide our text into into chunks or pieces or
+25:38
+paragraphs we're going to be using um a library we're going to be using
+25:43
+blankching okay so we're going to be using a class from launching called character text splitter
+25:50
+so we're going to do from Lang chain oops from langchain dot text splitter we're
+25:57
+going to import character text splitter like that okay and this is the one that we're going to be using to divide our
+26:04
+text right here so first of all we're going to create a new instance of it we're going to say
+26:09
+that our text splitter is going to be a new instance of character text splitter
+26:17
+and actually character text splitter takes several parameters the first one as you can see right here is the
+26:22
+separator and we're just going to set it to say to say that this separator is going to be a
+26:28
+single line break then we're going to say the chunk size
+26:36
+like this now in this case we're going to set the chunk size to a thousand which means a
+26:42
+thousand characters and then we're going to set a chunk overlap [Music]
+26:48
+to 200 okay just to be clear the the chunk size is the the size of the
+26:56
+chunk like this so if you start here a thousand characters probably going to go somewhere like here and then the chunk
+27:03
+overlap is basically just to protect you whenever your your chunk ends in a place
+27:08
+like this you're going to want to take the previews I mean you're not going to want to start the next one right here
+27:14
+because you're going to lose all the meaning from this sentence so the overlap is just going to start the next chunk a few characters before so if it's
+27:21
+200 it's going to start the next chunk 200 characters before to be sure to to
+27:27
+contain all the full sentences and to contain all the meaning that you need in or in a single chunk okay
+27:34
+um so that's the chunk overlap and then the length function
+27:44
+length function like this is going to be the length length function from python
+27:49
+okay um and then basically we're just going to create our chunks
+27:55
+from our text splitter we're going to say split text
+28:01
+and we're just going to pass in the we're just going to pass in the text
+28:06
+right here like that and then we're just going to return [Music]
+28:12
+the chunks like that so if I'm not mistaken right
+28:19
+now we should have this element right here that contains our split text method
+28:25
+and that will just return to us a list of chunks of about a thousand character
+28:32
+size and with an overlap of 300 so let's see how that looks so now that we have this
+28:39
+right here we can just St write it and to display it in our sidebar right
+28:47
+here so let's just refresh this page right here and let's load again our two documents
+28:55
+we can click on process and there you go so now you have the first chunk is this one right here the second one is this
+29:02
+one right here and as you can see this one starts like here okay so that's the
+29:07
+overlap in action so there you go now you have all of your chunks divided and now it's time to
+29:14
+actually use those chunks to create the vector store okay so now we are we
+29:20
+created this and now we are going to do this part right here and it's very quick so bear with me right
+Embedings
+29:26
+all right so now it is now that we have our chunks of text what we're going to want to do is we're going to create our
+29:33
+embeddings okay now our embeddings if you remember correctly are here it is
+29:39
+this part right here which is The Parting we create the vector representation of our chunks of text in
+29:46
+order to store them in our database so that we can run this
+29:52
+semantic search to find similar chunks of text that will be relevant to our
+29:57
+question um I'm going to be showing you two ways of doing this the first way I'm going to
+30:03
+be showing you right now is by using open AIS embedding models okay now this is paid
+30:11
+for so you have to keep that in mind in your business model if you're going to be loading documents that are thousands
+30:18
+of pages long but the prices are right here if you go to openai.com pricing embedding models
+30:25
+like the latest one is like ridiculously cheap anyways I remember someone saying in Twitter that you could embed the
+30:32
+entire transcription of Joe Rogan's podcasts for 40 euros 40 dollars or
+30:37
+something like that so I mean it's not super expensive but it's definitely
+30:42
+something to keep in mind in your business model okay um that's the first one and the second
+30:48
+one that I'm going to show you is a free one called instructor and this one is actually very good
+30:54
+however you do have to have the I mean it's going to be way slower if you're just running it in your computer
+31:01
+and expecting it to to just make all of the embeddings in your CPU you you got
+31:07
+to have a GPU or something like that in order for it to be performant however something that I wanted to mention that
+31:14
+is that unlike with language models like GPT 3.5 or gpt4 were pretty much
+31:23
+all the Benchmark for how a language model should be so far like open ai's
+31:29
+language models are undoubtedly the best on the market so they're like other
+31:34
+models are measured compared to them however when it comes to embedding models they are not at the top
+31:42
+if you see right here the official I mean leaderboard from hogging face you
+31:48
+can see that Adis I mean open AIS model which is Ada V2 here it's actually on
+31:55
+six position and instructor which is the one that I'm going to show you how to use is in second position
+32:01
+and it's probably the one that I would recommend if you have your own Hardware but yeah just keep that in mind
+32:08
+that instructor you're gonna have your own hour your own Hardware or I'm not
+32:13
+sure if they uh make it available here on interface API but it might be
+32:19
+available on hogging face but yeah just keep that in mind and let's get to doing
+32:26
+the hugging the open AI one for now
+OpenAI Embeddings
+32:31
+all right so let's now create our Vector store from this text chunks right here
+32:38
+using open AIS embeddings uh so I'm going to do vector
+32:45
+Vector store equals get Vector store
+32:52
+and we're going to do it from the text strings all right and then we're gonna have to Define this function right here
+32:59
+I'm going to Define it down here there we go
+33:06
+and this one actually is a very simple function um since we're going to be using for now
+33:13
+open AIS embeddings we're going to do from Lang chain dot embeddings import
+33:20
+open Ai embeddings and we're also going to be using files as a vector store okay
+33:28
+files is pretty much just like Pinecone or like chroma or whatever it's just a
+33:34
+database that allows you to store all of these numeric representations of your
+33:39
+chunks of text okay the different thing about files is that it runs locally so
+33:46
+in this case we're going to be storing all of our generated embeddings in our
+33:52
+own machine instead of in the cloud or something like that so this is going to be erased when we close the application
+33:59
+probably in another video I'll show you how to use a an external persistent database but for now let's do line chain
+34:08
+dot Vector stores we're going to import files there you go
+34:15
+so here we're going to say that the embeddings embeddings are going to equal open AIS
+34:22
+oops open AIS embeddings and then we're going to say that the vector store
+34:30
+is going to equal our files and we're going to generate it I mean right now we're creating the database okay we're
+34:37
+going to be generating it from texts okay
+34:44
+because we have the chunks of text right here and this one takes two parameters the first one is the chunks the actual
+34:49
+text which are going to be our text chunks chunks of text and the second one is
+34:56
+going to be the embeddings and here we take the embeddings that we just created
+35:02
+all right so and this is the one that we're going to return
+35:07
+return Vector store there you go
+35:12
+um so yeah there you go now we have successfully created this Vector store right here by using open Eis embeddings
+35:19
+and let me just show you how fast that is because we are sending just the chunks of text to open AI servers and
+35:27
+then it is them who are doing all the heavy lifting um so let me do this streamlit
+35:34
+run um one second
+35:40
+stream late oops streamlit run app.vy let's see how that
+35:47
+looks like there we go we have the application running right here I'm going to upload
+35:54
+the same files as before I'm going to click on process and let's see how long it takes to process remember that we're
+36:01
+using the open Eis API key that I set before and now it's ready all right so that wasn't very long
+36:07
+um and it's open AI servers which did that if we want to do it in our own
+36:13
+computer we can use the Transformers sorry the instructor API and and let me
+36:20
+just show you how to do that right now all right so now I'm going to show you
+Instructor Embeddings
+36:26
+how to do exactly the same thing I mean remember that we have just successfully created our Vector store which is our
+36:32
+database with all of our embeddings but do that for free okay before like just a
+36:38
+moment ago I was charged for what I did for embedding the 20 Pages ish of my two
+36:46
+documents all right so now we're going to do it in my machine and we're going to do it for free
+36:52
+so let's see how that looks like we're going to be using just as I mentioned before the instructor embeddings and as
+37:00
+you can see it is actually ranked higher as I mentioned before it's high ranked higher than open Eis embeddings
+37:08
+um so let's click on that one and this is the one that we're going to be using however something that's important to
+37:15
+keep in mind is that I forgot to mention that you have to install a couple more
+37:21
+dependencies for you to use this so you're going to do pip install and the two dependencies that you're
+37:27
+going to need are first of all the instructor embedding
+37:33
+which is the main package that we're going to be using and then sentence
+37:39
+Transformers which is just a set of dependencies that our instructor embedding is going to use
+37:44
+however do keep in mind that this was super fast for me but these are pretty
+37:50
+heavy packages so don't worry if it takes several minutes for you to actually finish downloading and then
+37:58
+once that's installed you can actually come right here it's it it's inside the
+38:03
+same module LinkedIn embeddings you come right here and you say hugging face instruct embeddings
+38:11
+and here just instead of doing open AI embeddings we're going to initialize a new
+38:17
+embeddings and this time we're going to call it from
+38:22
+hugging face instruct embeddings okay and this one
+38:29
+actually we're just going to pass in the model name model name
+38:34
+and the model name for this one is exactly this one that you see right here
+38:40
+remember that this is the one that we're going to be using so we just take this and we just paste this right here
+38:48
+and now we should be able to pass in this embeddings that we just created from our hugging face embeddings
+38:54
+into our Vector store right here and it should work however as you will see it's
+39:01
+going to be way way slower let me just show you what I mean so if I do streamlit run app.py
+39:08
+I'm going to put this on the side like this I'm going to get rid of this I'm going
+39:15
+to show you on the terminal right here and if I bring my application
+39:20
+up here um this as I mentioned before this is
+39:25
+barely 20 Pages or something like that and remember that just before for open
+39:31
+AI it took like four seconds for it to embed everything now if I click on process
+39:36
+right here you'll see that it starts to process it loads the Transformer and as
+39:41
+you can see it's loading in my computer okay so it loads the Transformer then you will see that it loads the it loads
+39:50
+the CPU Etc and so here you have like the start time all right it started with my CPU
+39:57
+I'm going to pause the video right now and let me just show you in a moment how
+40:02
+much it actually took to embed only 20 Pages all right in my computer using CPU I don't have a GPU connected to this one
+40:09
+right now so let's see all right so it finally finished uh it
+40:15
+didn't actually take that much that long it took two minutes to do it in my computer however like do keep in mind
+40:21
+that this can easily scale up if your computer is not um powerful enough or if you're just
+40:29
+running on relying on a CPU okay so yeah so that's how to do the
+40:35
+instructor embeddings in your application now what we're going to do is we're going to
+40:41
+we have successfully finished all of this part we can actually do this and Langston actually allows you to do that
+40:47
+super quick in just one single chain and we're going to include memory in it
+40:52
+super quick as well so let me show you that in just one moment
+Create ConversationChain
+40:58
+all right so now it's time to start creating this part right here and it's
+41:03
+actually super quick and super simple because langching provides a chain that
+41:08
+allows you to do this out of the box okay and it's actually very convenient because you can allow it allows you to
+41:15
+add memory to it so this means that you can ask a question about your document
+41:20
+and then ask a follow-up question about that about the same thing that you're talking about and the robot is going to
+41:26
+I mean the chatbot is going to know the context of your question okay so let me
+41:32
+show you how to do that real quick we're going to have to come right here and then we're going to have to create an
+41:38
+instance of this conversation chain okay so I'm actually going to create a new
+41:44
+function for that I'm going to say conversation create conversation
+41:52
+chain so I'm going to call this conversation I'm going to store it in I'm going to
+41:59
+create a new function just like we were doing get conversation
+42:05
+conversation chain and this one is going to take my
+42:10
+Vector store okay there you go so now let's just like
+42:15
+before we're going to have to create this function up here
+42:20
+um Define there you go and right here we're going to have to initialize a few things first of all since we're going to
+42:27
+be dealing with memory I mean a chatbot that has memory we're going to have to
+42:33
+initialize a an instance of memory in order to do that we're going to have to
+42:38
+import this from launching and it's called conversational buffer
+42:45
+memory okay so from launching dot memory we're going to import
+42:51
+conversational buffer memory so there you go and now we can
+43:00
+successfully initialize it right here we're going to say memory equals conversational
+43:09
+buffer memory that we just imported like that
+43:14
+um there you go and we're going to set this one in order to initialize it we have to set a memory key first of all
+43:20
+I'm just going to call it chat history
+43:26
+and let's say that it returns message let's set that to True okay if you want to know more about how memory Works in
+43:33
+langchang and how you can use buffer memory or entity memory or other kinds of memories be sure to check my video I
+43:39
+have a video especially about that so check it out and then once we have this
+43:46
+memory right here we can actually initialize the session so conversation
+43:52
+conversation chain let's call it
+43:58
+and we're going to say that this equals the conversation the conversation of retrieval chain that
+44:04
+I actually haven't imported so I'm going to say that from langching Dot
+44:09
+if I'm not mistaken is from chains we're going to import conversational
+44:16
+retrieval chain which allows us to chat with our switch our with our text with our
+44:24
+context with our Vector store and have some memory to it
+44:29
+so in order to do that first of all we're going to say that
+44:34
+we're going to say that this one is going to be
+44:40
+conversational retrieval chain from language model
+44:45
+and this one right here takes a few things the first one is the language model that we're going to be using in my
+44:51
+case let's use let's let me just initialize it right here the language model is going to be
+44:57
+open AI open AI I'm going to import it from here
+45:03
+blank chain from langchain.lms import open
+45:11
+import open AI there you go so now I can use open AI this one's going to use
+45:18
+DaVinci actually you know what let's use chat model a chat model instead
+45:24
+chat models where you're going to use chat open AI and here we're going to initialize it
+45:30
+with chat model there you go now we can use this llm right here
+45:35
+um so the first argument that our conversational retrievable chain is going to take is the language model so
+45:41
+I'm going to say llm equals my language model the second argument is going to be the
+45:47
+vector store or the Retriever and I'm going to call my Vector store that I
+45:52
+took right here I'm going to say as retriever
+46:01
+there you go and then my memory is going to be the memory that I initialized just a moment
+46:08
+ago okay and now this is my my conversation chain I'm just going to return it
+46:14
+return my conversation there you go now something important to
+Make conversation persistent
+46:21
+keep in mind right here is that we have just created our conversation object okay this one right here is going to
+46:27
+allow us to to generate the new messages of the conversation this one in like in
+46:34
+a very uh high level explanation all it does is it takes the history of the
+46:41
+conversation and it returns you the next element in the conversation okay so this
+46:47
+is the one that we're going to be using in the entire application later on right here so it is a good idea to have this
+46:54
+persistent during the application something about streamlit is that whenever something happens like someone
+47:00
+clicks on a button or someone submits a something on an input field or something
+47:05
+like that um extremely tasks a tendency to reload its entire code so if I click on
+47:13
+something or just submit a text input or something it's going to try to reload the entire thing and then that means
+47:21
+that it's probably going to re-initialize some variables so if I don't want that to happen if I want some
+47:27
+variables to be persistent over time I can do St session State and that way the variable
+47:34
+is linked to the session state of the application and the application knows
+47:40
+that this variable is not supposed to be re-initialized okay in this case we're not going to be doing this especially
+47:46
+because of the originalization because this is only triggered when we click on the button however this is also useful
+47:53
+when you want to use a variable or an object during the entire application
+47:59
+so as you can see right here we initialize the conversation object right
+48:05
+here but we may want to use it outside of the
+48:10
+sidebar and that would be outside of the scope of the of this of this piece of code so a good
+48:19
+I mean a good thing about the session state is that you can just use it outside of it if you go to session State
+48:27
+DOT conversation oops conversation this is going to be available outside of
+48:34
+the scope so that's a good way just to to use some pieces of some some objects
+48:40
+outside of your of your scope if you're using streamlit uh something important
+48:45
+about this is that it is a good practice that if you're using a session State
+48:50
+object you initialize it before so we're going to come right here we do conversation
+48:57
+and we're going to test that if it's not in my session State sorry session
+49:04
+St dot session state if it's not in my session State we're going to initialize
+49:10
+it and we're going to do sd.sessionstate that conversation
+49:16
+equals none all right so this way when if the application re-runs itself it's
+49:22
+going to check if conversation is already in the state the session state of the application and it's going to
+49:28
+reinitialize it I mean it's going to set it to none if it's not been initialized and if it has already been initialized
+49:34
+it's not going to do anything with it so now we can use it anywhere in during the application
+49:40
+um so yeah so that's uh something important to keep in mind we're going to do the same thing with the history of
+49:48
+the chat messages but yeah just so you know how to make your variables persistent during during the entire life
+49:55
+cycle of your application okay just to make it clear this is not about refreshing the application it's it only
+50:03
+lasts during the session of the application which is while the user is well the application is open all right
+50:08
+for some reason extremely just reload some code um from time to time so there you go
+HTML templates
+50:14
+there we go all right so now that we have done this actually I'm gonna show you how to display messages all right in
+50:21
+a previous video I showed you how to do this using a package from streamlit called streamly chat which is pretty
+50:29
+convenient if you want to get it up and running real quick however I'm going to show you a different way to do this
+50:34
+right now and it's basically just inserting a custom HTML into your
+50:40
+application okay so if you're at ease with HTML this is probably a good idea for you if you're not probably not but
+50:48
+um I mean it's pretty convenient um here I'm going to create a new file
+50:54
+right here I'm going to call it let's say I'm going to call it HTML templates how
+51:00
+about that um I'm going to call it HTML
+51:05
+templates Dot py and this is some code that I had already
+51:11
+prepared so what we have here is basically just the Styles The Styling from I mean the CSS styles that are
+51:18
+going to uh style these two classes chat message and Bot and we have two templates so this is going to be the
+51:24
+template for the user and this is going to be the template for the bot okay and as you can see I already added some
+51:31
+images right here for the users but you can add your own just by replacing what's here in this Source part as well
+51:39
+all right and yeah actually I don't need this part
+51:44
+anymore now that we now that I think of it there you go so here you go and
+51:49
+here's the message and this is the part that we're going to be replacing actually I don't like it this way I
+51:54
+usually write my variables like this there you go there you go now actually
+52:01
+we can we can save this and we can import these three elements into our
+52:07
+application on this side so we're going to say that from HTML templates we're
+52:12
+going to import CSS we're going to import bot template and we're going to
+52:18
+import user template okay and remember that our CSS we're going to have to add
+52:24
+it up here because the CSS is going to just like in a website you have to add your CSS on top so we're going to add it
+52:31
+here we're going to do St write and we're going to add our CSS and we're going to say that HTML it's going to
+52:39
+allow unsafe HTML okay and then just to show you how it works outside of the
+52:46
+sidebar I'm going to add it right here underneath the input element I'm going
+52:51
+to say SD right we're going to say that this is the
+52:58
+message the user message user template
+53:04
+and then we're going to say that we're going to allow unsafe HTML this is only
+53:10
+to tell um to tell streamlit that it's supposed to
+53:17
+show the HTML inside of it okay otherwise it's just not going to uh parse the HTML as HTML and this one's
+53:24
+going to be the bot template okay and last but not least let me just show you
+53:31
+real quick how to replace this thing inside I think that in Python the
+53:37
+function is um replace yeah so in Python what we're
+53:43
+going to do is here we're going to say dot replace and we're going to replace
+53:49
+the message with my message here it's going to be
+53:56
+hello human and here we're going to do the same thing
+54:01
+we're going to replace MSG we're going to say
+54:10
+hello Robert there you go let's see how that looks now if I refresh right here
+54:16
+I should have there you go hello robot and hello human as you can see this is pretty much this looks pretty
+54:23
+professional like a chatbot and here I am and here is the human here's the bot
+54:28
+and all I had to do is replace the message variable inside of here with my
+54:37
+user template with my personalized message out here I suppose that you can
+54:42
+start to see how this is going to play when we replace this with our own sorry with our own
+54:49
+message okay so let's do that right now
+54:54
+um with our end conversation so let's create the conversation and just use these template to display the new
+55:02
+messages all right let's do that all right so now it's it's time to actually generate the compensation all
+Display Chat History
+55:08
+right so what we want to do is what when the user fills something in here we want
+55:14
+to be able to handle that input okay so what we're going to do actually first
+55:20
+of all I'm just going to get rid of the hogging face instruct embeddings because that's just too slow and this is just
+55:26
+for demonstration purposes so I'm going to be continuing I'm going to continue using open AI embeddings for now but now
+55:33
+you all at least you know how to do using hugging face instruct embeddings okay
+55:38
+so right now what I'm going to do is I'm going to come right here to my text input and I'm going to handle the
+55:45
+submission okay the thing is we do user question
+55:50
+to store the value from the input in the user question and then we do if user question
+55:57
+then this is only going to be triggered if the user submits the question we're going to
+56:02
+handle user
+56:08
+user input and we're going to pass in the user question like this and just as before
+56:15
+we're going to create the function up here okay
+56:21
+there you go and here actually it's this is pretty interesting we're going to be using the variable that we created just
+56:29
+a moment ago in the sidebar this one right here we're going to be using it to generate the answer to the user's
+56:35
+question and that's actually it's very simple to do that the way we're going to do this is we're
+56:41
+going to right here we're going to say the response is going to be equal to SD
+56:48
+session State and here's where we're going to be calling the conversation
+56:54
+the conversation and right here we're going to be doing we're going to pass a
+57:00
+key value pair of question and right here we're going to pass in the user question okay and now inside
+57:07
+let me just show you what this looks like so St right
+57:14
+no response okay so now when I click when I submit a question from the to the
+57:21
+user I mean when the user submits a question I am going to handle that input and I am going to write the response
+57:27
+from the language model and remember this conversation chain already contains
+57:33
+all of the configuration from our Vector store and from our memory this means
+57:40
+that this one right here if we use it again is already going to remember the previous question I didn't since I
+57:47
+already set up the memory this is already going I mean if I keep asking questions it's it's already going to
+57:54
+remember the previous context all right so let's see what this looks like I'm just going to refresh this
+58:00
+and I'm going to bring I'm going to bring my two test files right here again I'm going to process them since I'm
+58:06
+using open AI oh no I didn't rerun open AI I think it's oh no yeah okay
+58:13
+um so I can now do um what is the first
+58:20
+Amendment about then if I click enter it's supposed to
+58:25
+tell me the answer to that however it's going to return an entire object with a lot of things right so here you have it
+58:33
+it has the answer and it also has the entire chat history and that is what's important to us
+58:40
+because remember that we want to we want to submit the entire history of the chat
+58:45
+right so we're going to take this object right here and we're going to
+58:51
+show everything up here everything in the chat history up here down here
+58:56
+formatted with this template right here okay so let's do that what I'm going to
+59:04
+do then is I'm going to just remove this part right here and I am going to create a new session State
+59:12
+variable and this one is going to be session state DOT chat
+59:18
+history like this okay and this one is going to be equal to my
+59:23
+response and it's going to be equal to my response object chat history
+59:29
+like this there you go and now this one is the one that I am going to be
+59:35
+displaying now let's say for I
+59:40
+message in enumerate s t
+59:47
+um as teach at history like this
+59:53
+this is basically allow me to Loop through the entire chat history with an index and the content of the index and
+1:00:00
+if I if I mod 2.
+1:00:06
+equals zero mod not and if I mod 2 equals 0 we're
+1:00:11
+going to S to write we're going to SD write our user
+1:00:18
+template our user template and remember just as
+1:00:23
+before we're going to be replacing message with the message
+1:00:28
+Etc so let me just paste this right here replace message but this time we're not
+1:00:35
+going to be replacing it with something in particular we're going to be replacing it with the message and where
+1:00:42
+is it located inside the message inside content so this is the entire message that we're looking through and I want
+1:00:49
+only the content of the message so I'm going to do message dot content like this right here
+1:00:56
+and this is going to since I did mod 2 this is only going to take the odd
+1:01:03
+numbers all right of the history and then else for the pair numbers of the
+1:01:09
+history we're going to SD write as well but this time it's going to be the bot
+1:01:16
+template we're going to replace it as well and there you go now we can replace we can
+1:01:21
+delete this part right here and now if I save this it
+1:01:28
+should work now oh one one thing actually just remember that when you are
+1:01:34
+using session State you have to initialize it up here okay at the
+1:01:39
+beginning of your application so if um if chat history
+1:01:47
+doesn't exist oops if chat history not in
+1:01:53
+not in St session state we're going to initialize it to none so
+1:01:59
+that we can never start using it without actually having it being initialized
+Free Huggingface LLM
+1:02:05
+okay all right so let's go and test it um right here I'm just going to drop my
+1:02:12
+two test documents right here I'm going to click on process and let's see how this works now it
+1:02:18
+seems to be high to be processed I'm running the Bill of Rights so let's supposed to know what does the First
+1:02:26
+Amendment say let's say if it knows
+1:02:32
+and now it's supposed to be actually displaying the message templates that I
+1:02:39
+created before okay so there you go what does the First Amendment say the First Amendment stage blah blah blah and then
+1:02:45
+let's see if it rasps some sort of um context here so if I say
+1:02:51
+how about the second one then if I click this
+1:02:57
+let's see what it gives us going to put myself here and there you
+1:03:02
+go so it knows that we're talking about the Second Amendment because we were talking about the First Amendment before okay so it has some sort of memory it
+1:03:09
+has this um it has this chat like structure and yeah I mean I hope that you found it
+1:03:16
+useful I hope that there's been educational uh let me just show you super quick how to do the same thing but
+1:03:22
+using hogging face models instead of open AIS models because right here remember we used uh
+1:03:30
+chat open AI but actually we can do pretty much the same thing with
+1:03:37
+um with uh hogging face okay so in order to do that I'm just going to copy this
+1:03:43
+that I have right here and I'm going to paste it right here
+1:03:49
+so it's pretty much the same thing but we're going to have to import hugging face hub
+1:03:55
+so from length chain Dot language models we're going to import
+1:04:02
+hugging face hug and face Hub and now we can use it right here and I in this case I'm just
+1:04:10
+using Google flight T5 uh but like you can use any language
+1:04:15
+model that you have right here right so if you come right here and you find a model that you that you want to try with
+1:04:21
+this uh with this structure you just have to remember that we installed before hugging face so hugging
+1:04:28
+face Hub so this comes with that you don't have to install anything um I think you have to install anything else
+1:04:33
+but in any case just read the errors it usually gives you exactly what kind of what dependency you're missing and that
+1:04:40
+you have to install but yeah I mean just write the repository ID right here from
+1:04:46
+uh Facebook Dyno um I don't know I mean just choose a language model that works
+1:04:51
+and then you set the temperature for this one in particular temperature other than I mean temperature zero was causing
+1:04:57
+problems but if you put it to anything other than zero it's supposed to be all right so I'm just going to test it like this
+1:05:04
+and show you how it works um just going to come right here I'm
+1:05:10
+going to refresh this let's just load the two files again
+1:05:18
+and once it's processed I should be able to ask about the same uh First Amendment
+1:05:24
+okay so what does the first
+1:05:29
+Amendment saying and it's supposed to be calling yeah
+1:05:35
+Congress shall make no law respecting establishment of religion prohibiting Free Speech there all right I mean it's less I mean here I passed in Google 25
+1:05:44
+but feel free to use in the language model here I am not running this locally
+1:05:50
+I am using the hugging phase in inference API so that means that this is
+1:05:57
+working pretty much just as open AI I'm sending the request to hog in face and
+1:06:02
+I'm getting it back um but this is free and it's limited
+1:06:08
+just for testing okay so yeah I hope this was useful for you I hope that you enjoyed it
+Conclusion
+1:06:14
+um I hope that you have a very nice uh project that you can now show your
+1:06:19
+employers and your clients and I hope that you start creating really nice uh
+1:06:26
+productive and beautiful applications like this to solve real world real world
+1:06:31
+problems if you want to see more of this be sure to subscribe and if you have any
+1:06:37
+questions just let me know in the comments and congratulations for following up the the end it was It was a
+1:06:45
+uh some sort of uh long and complicated uh I'm a little bit more complex project
+1:06:50
+than the ones I had done before let me know if you like this kind of project but I'm going to be continuing
+1:06:56
+publishing uh content for beginners as well so thank you very much for watching
+1:07:01
+and I will see you next time [Music]
+1:07:15
+[Music]
+1:07:28
+thank you
